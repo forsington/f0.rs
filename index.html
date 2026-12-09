@@ -1,0 +1,690 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hampus Fors</title>
+<meta name="description" content="Hampus Fors. Engineering manager in Umeå, Sweden. Builds Hewn, writes at Brimside.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f7f5f0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0e17" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://f0.rs/">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Hampus Fors">
+<meta property="og:description" content="Engineering manager in Umeå, Sweden. Builds Hewn, writes at Brimside.">
+<meta property="og:url" content="https://f0.rs/">
+<meta property="og:image" content="https://f0.rs/avatar.jpg">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0e17'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia,serif' font-size='32' font-weight='700' fill='%23e9e6df'%3Ef%3Ctspan fill='%23f2c230'%3E0%3C/tspan%3E%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #f7f5f0;
+    --fg: #1b1c22;
+    --muted: #63656f;
+    --line: #e2ded4;
+    --accent: #7d5e00;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0b0e17;
+      --fg: #e9e6df;
+      --muted: #9b9ca8;
+      --line: #222739;
+      --accent: #f2c230;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font: 17px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  main {
+    max-width: 36rem;
+    margin: 0 auto;
+    padding: clamp(1.25rem, 6vh, 4rem) 1.5rem 3rem;
+  }
+  a { color: inherit; }
+  a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  .sky {
+    margin: 0;
+    height: 210px;
+    overflow: hidden;
+    border-radius: 16px;
+    background: linear-gradient(#04060f, #0c1428 80%, #161c2e 80%);
+  }
+  .sky canvas { display: block; width: 100%; height: 100%; }
+  .who {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+  .me {
+    position: relative;
+    flex: none;
+    width: 104px;
+    height: 104px;
+    margin: -52px 0 0 18px;
+    border: 4px solid var(--bg);
+    border-radius: 50%;
+    background: var(--line);
+  }
+  .now {
+    min-height: 3.8rem;
+    margin: 0.55rem 0 0;
+    color: var(--muted);
+    font-size: 0.8rem;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.55;
+    text-align: right;
+  }
+  .now span { display: block; }
+
+  h1 {
+    margin: 1rem 0 0.4rem;
+    font: 600 2.5rem/1.1 var(--serif);
+    letter-spacing: -0.01em;
+  }
+  .name { display: inline-grid; cursor: default; }
+  .name span { grid-area: 1 / 1; white-space: nowrap; transition: opacity 0.25s; }
+  .name .alt { opacity: 0; }
+  .name .alt b, .mark b { color: var(--accent); font-weight: inherit; }
+  .name:hover .real { opacity: 0; }
+  .name:hover .alt { opacity: 1; }
+  .lede {
+    margin: 0;
+    max-width: 30rem;
+    color: var(--muted);
+    font: 1.15rem/1.5 var(--serif);
+  }
+  h2 {
+    margin: 2.4rem 0 0.6rem;
+    color: var(--muted);
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+
+  .rows {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--line);
+  }
+  .rows li { border-bottom: 1px solid var(--line); }
+  .rows a {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 0.75rem 0;
+    text-decoration: none;
+  }
+  .rows .t { transition: color 0.2s; }
+  .rows a:hover .t { color: var(--accent); }
+
+  /* Both lists keep a 40px first column so the names line up. */
+  .logo { flex: none; width: 40px; height: 40px; }
+  .ic {
+    flex: none;
+    width: 40px;
+    height: 20px;
+    fill: currentColor;
+    color: var(--muted);
+    transition: color 0.2s;
+  }
+  .rows a:hover .ic { color: var(--fg); }
+
+  .big a { padding: 0.9rem 0; }
+  .what { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .what .t { font-weight: 600; }
+  .what .s { color: var(--muted); font-size: 0.9rem; }
+  .live {
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    max-width: 45%;
+    font-size: 0.82rem;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.45;
+    text-align: right;
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  .live.on { opacity: 1; }
+  .live .l2 { color: var(--muted); }
+  .thumb {
+    flex: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    object-fit: cover;
+  }
+
+  .rows .d {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    color: var(--muted);
+    font-size: 0.82rem;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* External-link arrow: slides out past the right edge on hover. */
+  .go { display: none; }
+  @media (hover: hover) {
+    .go {
+      display: block;
+      flex: none;
+      width: 0;
+      margin-left: -0.9rem;
+      color: var(--accent);
+      font-size: 0.9rem;
+      opacity: 0;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+    .rows a:hover .go { opacity: 1; transform: translate(8px, -2px); }
+  }
+
+  footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+    color: var(--muted);
+    font-size: 0.8rem;
+  }
+  .mark { flex: none; color: var(--fg); font: 600 1rem var(--serif); }
+  .credit { text-align: right; }
+
+  @media (max-width: 30rem) {
+    .sky { height: 176px; }
+    .big a {
+      display: grid;
+      grid-template-columns: 40px 1fr auto;
+      align-items: center;
+      row-gap: 0.15rem;
+    }
+    .big .logo { grid-row: 1 / span 2; align-self: start; margin-top: 0.2rem; }
+    .big .what { grid-column: 2; }
+    .big .live {
+      grid-column: 2;
+      grid-row: 2;
+      flex-direction: row;
+      gap: 0.3em;
+      max-width: none;
+      text-align: left;
+    }
+    .big .l1::after { content: ","; }
+    .big .thumb { grid-column: 3; grid-row: 1 / span 2; }
+    .big .go { display: none; }
+    footer { flex-direction: column; gap: 0.5rem; }
+    .credit { text-align: left; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <figure class="sky"><canvas id="sky" role="img" aria-label="The sky over Umeå right now: sun position, weather and aurora"></canvas></figure>
+
+  <div class="who">
+    <img class="me" src="avatar.jpg" width="104" height="104" alt="Portrait of Hampus Fors">
+    <p class="now"><span id="n1">Umeå, 63.8°N</span><span id="n2"></span><span id="n3"></span></p>
+  </div>
+
+  <h1 aria-label="Hampus Fors"><span class="name" aria-hidden="true"><span class="real">Hampus Fors</span><span class="alt">hampus f<b>0</b>.rs</span></span></h1>
+  <p class="lede">Engineering manager in Umeå, Sweden. I build Hewn and write at Brimside.</p>
+
+  <h2>Making</h2>
+  <ul class="rows big">
+    <li><a href="https://hewn.tools" target="_blank" rel="noopener">
+      <svg class="logo" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9.5" fill="#bde35a"/><g fill="#1f2a0f"><rect x="5" y="5" width="4" height="4" rx=".4"/><rect x="10" y="5" width="4" height="4" rx=".4"/><rect x="25" y="5" width="4" height="4" rx=".4"/><rect x="10" y="10" width="4" height="4" rx=".4"/><rect x="25" y="10" width="4" height="4" rx=".4"/><rect x="10" y="15" width="4" height="4" rx=".4"/><rect x="15" y="15" width="4" height="4" rx=".4"/><rect x="20" y="15" width="4" height="4" rx=".4"/><rect x="25" y="15" width="4" height="4" rx=".4"/><rect x="10" y="20" width="4" height="4" rx=".4"/><rect x="25" y="20" width="4" height="4" rx=".4"/><rect x="10" y="25" width="4" height="4" rx=".4"/><rect x="25" y="25" width="4" height="4" rx=".4"/></g></svg>
+      <span class="what"><span class="t">Hewn</span><span class="s">Your own tools, for every agent</span></span>
+      <span class="live" id="hewn-live"><span class="l1"></span><span class="l2"></span></span>
+      <span class="go" aria-hidden="true">↗</span>
+    </a></li>
+    <li><a href="https://brimside.com" target="_blank" rel="me noopener">
+      <img class="logo" src="brimside.png" width="40" height="40" alt="">
+      <span class="what"><span class="t">Brimside</span><span class="s">Thoughts from a wandering mind</span></span>
+      <span class="live" id="brim-live"><span class="l1"></span><span class="l2"></span></span>
+      <img class="thumb" id="brim-thumb" alt="" hidden>
+      <span class="go" aria-hidden="true">↗</span>
+    </a></li>
+  </ul>
+
+  <h2>Elsewhere</h2>
+  <ul class="rows">
+    <li><a href="https://github.com/forsington" target="_blank" rel="me noopener">
+      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+      <span class="t">GitHub</span><span class="d" id="gh-live">forsington</span><span class="go" aria-hidden="true">↗</span></a></li>
+    <li><a href="https://x.com/forsington" target="_blank" rel="me noopener">
+      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>
+      <span class="t">X</span><span class="d">@forsington</span><span class="go" aria-hidden="true">↗</span></a></li>
+    <li><a href="https://www.linkedin.com/in/hampus-fors-43841183/" target="_blank" rel="me noopener">
+      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+      <span class="t">LinkedIn</span><span class="d">Hampus Fors</span><span class="go" aria-hidden="true">↗</span></a></li>
+    <li><a href="https://www.hampus.dev/" target="_blank" rel="me noopener">
+      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="t">Resume</span><span class="d">hampus.dev</span><span class="go" aria-hidden="true">↗</span></a></li>
+  </ul>
+
+  <footer>
+    <span class="mark">f<b>0</b>.rs</span>
+    <span class="credit">Live sky over Umeå. Weather by <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>, aurora index by NOAA.</span>
+  </footer>
+</main>
+
+<script>
+(() => {
+  'use strict';
+
+  const LAT = 63.8258, LON = 20.263, TZ = 'Europe/Stockholm';
+  const RAD = Math.PI / 180, TAU = Math.PI * 2;
+  const $ = id => document.getElementById(id);
+  const clamp = x => Math.max(0, Math.min(1, x));
+  const ramp = (a, b, x) => { const k = clamp((x - a) / (b - a)); return k * k * (3 - 2 * k); };
+  const mix = (a, b, k) => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k];
+  const rgb = (c, a = 1) => `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${a})`;
+  const pad = n => String(n).padStart(2, '0');
+
+  // Test knobs: ?at=2026-06-21T12:00 &code=71 &cloud=20 &kp=6
+  const qs = new URLSearchParams(location.search);
+  const shift = qs.has('at') ? (Date.parse(qs.get('at')) - Date.now()) || 0 : 0;
+  const now = () => Date.now() + shift;
+  const knob = k => (qs.has(k) && isFinite(+qs.get(k)) ? +qs.get(k) : null);
+
+  // Elevation of the sun in degrees (Astronomical Almanac low-precision formula).
+  function sunElev(ms) {
+    const d = ms / 86400000 + 2440587.5 - 2451545;
+    const g = (357.529 + 0.98560028 * d) * RAD;
+    const L = (280.459 + 0.98564736 * d + 1.915 * Math.sin(g) + 0.02 * Math.sin(2 * g)) * RAD;
+    const e = (23.439 - 0.00000036 * d) * RAD;
+    const ra = Math.atan2(Math.cos(e) * Math.sin(L), Math.cos(L));
+    const dec = Math.asin(Math.sin(e) * Math.sin(L));
+    const gmst = 18.697374558 + 24.06570982441908 * d;
+    const ha = (gmst * 15 + LON) * RAD - ra;
+    return Math.asin(Math.sin(LAT * RAD) * Math.sin(dec) + Math.cos(LAT * RAD) * Math.cos(dec) * Math.cos(ha)) / RAD;
+  }
+
+  const clockFmt = new Intl.DateTimeFormat('en-GB', { timeZone: TZ, hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' });
+  function clock(ms) {
+    const p = {};
+    for (const x of clockFmt.formatToParts(new Date(ms))) p[x.type] = +x.value;
+    return { h: p.hour % 24, m: p.minute, s: p.second };
+  }
+
+  // The whole local day in Umeå: elevation curve, sunrise, sunset, minutes of daylight.
+  function daylight(ms) {
+    const c = clock(ms);
+    const midnight = ms - ((c.h * 60 + c.m) * 60 + c.s) * 1000;
+    const curve = new Float32Array(289);
+    for (let i = 0; i <= 288; i++) curve[i] = sunElev(midnight + i * 300000);
+    let up = 0, rise = -1, set = -1;
+    for (let i = 0; i < 1440; i++) {
+      if (sunElev(midnight + i * 60000) > -0.833) { up++; if (rise < 0) rise = i; set = i + 1; }
+    }
+    return { midnight, curve, up, rise, set };
+  }
+
+  const S = { elev: 0, frac: 0, day: null, temp: null, code: knob('code') ?? 0, cloud: (knob('cloud') ?? 0) / 100, kp: knob('kp') };
+
+  const WX = [[0, 'clear'], [2, 'fair'], [3, 'overcast'], [48, 'fog'], [57, 'drizzle'], [67, 'rain'], [77, 'snow'], [82, 'showers'], [86, 'snow'], [99, 'thunder']];
+  const wxWord = code => (WX.find(w => code <= w[0]) || WX[0])[1];
+  const isSnow = c => (c >= 71 && c <= 77) || c === 85 || c === 86;
+  const isRain = c => (c >= 51 && c <= 67) || (c >= 80 && c <= 82) || c >= 95;
+
+  function caption() {
+    const c = clock(now()), d = S.day;
+    const hm = min => pad(Math.floor(min / 60) % 24) + ':' + pad(min % 60);
+    let l1 = `Umeå ${pad(c.h)}:${pad(c.m)}`;
+    if (S.temp !== null) l1 += `, ${String(Math.round(S.temp)).replace('-', '−')}° ${wxWord(S.code)}`;
+    $('n1').textContent = l1;
+    $('n2').textContent = d.up === 0 ? 'No sun today' : d.up === 1440 ? 'Sun all day' :
+      `Sun ${hm(d.rise)} to ${hm(d.set)}, ${Math.floor(d.up / 60)}h ${pad(d.up % 60)}m`;
+    if (S.kp !== null) {
+      const k = Math.round(S.kp * 10) / 10;
+      $('n3').textContent = `Kp ${k}, aurora ${k >= 4 ? 'likely' : k >= 3 ? 'possible' : 'quiet'}`;
+    }
+  }
+
+  function tick() {
+    const ms = now();
+    if (!S.day || ms - S.day.midnight >= 86400000 || ms < S.day.midnight) S.day = daylight(ms);
+    S.elev = sunElev(ms);
+    S.frac = (ms - S.day.midnight) / 86400000;
+    caption();
+    palette();
+    if (!running) draw(0);
+  }
+
+  const cv = $('sky'), ctx = cv.getContext('2d');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let W = 0, H = 0, HZ = 0, PPD = 0, running = false;
+  let stars = [], trees = [], blobs = [], drops = [], curtains = [];
+  let cloudSprite = null, P = null;
+
+  function rng(seed) {
+    return () => {
+      seed = (seed + 0x6D2B79F5) | 0;
+      let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  const groundY = x => HZ + 3 * Math.sin(x / W * 4.1 + 0.6) + 2 * Math.sin(x / W * 9.7);
+
+  function build() {
+    const box = cv.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = Math.max(1, Math.round(box.width)), h = Math.max(1, Math.round(box.height));
+    if (w === W && h === H && cv.width === w * dpr) return;
+    W = w; H = h;
+    cv.width = W * dpr; cv.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    HZ = H * 0.8; PPD = (HZ - 16) / 50;
+    const r = rng(63);
+
+    stars = Array.from({ length: 120 }, () => ({ x: r() * W, y: r() * HZ * 0.96, r: 0.35 + r() * r() * 1.3, ph: r() * TAU, sp: 0.4 + r() * 1.6 }));
+
+    trees = [];
+    for (let x = -4; x < W + 8; x += 4 + r() * 8) {
+      const edge = Math.abs(x - W / 2) / (W / 2);
+      trees.push({ x, h: 4 + 28 * Math.pow(edge, 1.7) + r() * 5 });
+    }
+
+    blobs = Array.from({ length: 11 }, () => ({ x: r() * (W + 300), y: (0.05 + r() * 0.6) * HZ, s: 60 + r() * 120, v: 2 + r() * 5 }));
+    drops = Array.from({ length: 80 }, () => ({ x: r() * W, y: r() * H, v: 0.6 + r() * 0.8, ph: r() * TAU }));
+
+    curtains = [
+      { y: 0.5, h: 0.44, amp: 0.07, f1: 5.1, f2: 11.3, f3: 23, s1: 0.11, s2: 0.07, s3: 0.5, p: 0.3, a: 0.75 },
+      { y: 0.62, h: 0.36, amp: 0.05, f1: 3.3, f2: 8.1, f3: 31, s1: 0.08, s2: 0.12, s3: 0.37, p: 2.1, a: 0.55 },
+      { y: 0.4, h: 0.3, amp: 0.09, f1: 6.7, f2: 14.9, f3: 19, s1: 0.06, s2: 0.09, s3: 0.61, p: 4.4, a: 0.4 },
+    ];
+    const strip = document.createElement('canvas');
+    strip.width = 1; strip.height = 128;
+    const sc = strip.getContext('2d'), sg = sc.createLinearGradient(0, 0, 0, 128);
+    sg.addColorStop(0, 'rgba(140,90,255,0)');
+    sg.addColorStop(0.4, 'rgba(120,120,255,0.22)');
+    sg.addColorStop(0.72, 'rgba(70,240,160,0.55)');
+    sg.addColorStop(0.88, 'rgba(140,255,190,0.9)');
+    sg.addColorStop(1, 'rgba(120,255,180,0)');
+    sc.fillStyle = sg; sc.fillRect(0, 0, 1, 128);
+    for (const c of curtains) c.strip = strip;
+
+    palette();
+  }
+
+  // Sky colour by sun elevation: [degrees, zenith, middle, horizon].
+  const SKY = [
+    [-18, [4, 6, 15], [7, 12, 28], [12, 20, 40]],
+    [-12, [7, 12, 28], [13, 22, 48], [28, 40, 76]],
+    [-6, [16, 26, 58], [44, 58, 104], [126, 92, 122]],
+    [-1, [36, 60, 110], [150, 104, 128], [246, 166, 96]],
+    [2, [58, 108, 172], [136, 176, 214], [246, 220, 184]],
+    [12, [52, 118, 196], [120, 178, 228], [208, 232, 246]],
+  ];
+
+  // Everything that only changes with the sun or the weather, not per frame.
+  function palette() {
+    if (!W) return;
+    const e = S.elev, cl = S.cloud;
+    let i = 0;
+    while (i < SKY.length - 2 && e > SKY[i + 1][0]) i++;
+    const a = SKY[i], b = SKY[i + 1], k = clamp((e - a[0]) / (b[0] - a[0]));
+    const sky = [1, 2, 3].map(j => {
+      const c = mix(a[j], b[j], k), g = (c[0] + c[1] + c[2]) / 3;
+      return mix(c, [g, g, g * 1.08], cl * 0.6);
+    });
+    const day = ramp(-6, 4, e), month = new Date(now()).getUTCMonth(), snow = month >= 10 || month <= 3;
+    const ground = snow ? mix([24, 30, 50], [228, 235, 245], day) : mix([8, 14, 16], [62, 98, 70], day);
+    P = {
+      sky, day, ground,
+      night: ramp(-4, -12, e),
+      ground2: mix(ground, sky[2], 0.25),
+      tree: mix([5, 8, 14], [24, 44, 42], day),
+      sun: mix([255, 170, 96], [255, 246, 214], ramp(0, 14, e)),
+    };
+    const cloud = mix([40, 47, 66], [240, 243, 247], day);
+    cloudSprite = document.createElement('canvas');
+    cloudSprite.width = cloudSprite.height = 128;
+    const cc = cloudSprite.getContext('2d'), cg = cc.createRadialGradient(64, 64, 0, 64, 64, 64);
+    cg.addColorStop(0, rgb(cloud, 0.85));
+    cg.addColorStop(0.55, rgb(cloud, 0.4));
+    cg.addColorStop(1, rgb(cloud, 0));
+    cc.fillStyle = cg; cc.fillRect(0, 0, 128, 128);
+  }
+
+  function draw(t) {
+    if (!P) return;
+    const e = S.elev, cl = S.cloud, yOf = el => HZ - el * PPD;
+
+    const g = ctx.createLinearGradient(0, 0, 0, HZ + 6);
+    g.addColorStop(0, rgb(P.sky[0])); g.addColorStop(0.6, rgb(P.sky[1])); g.addColorStop(1, rgb(P.sky[2]));
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+
+    const starA = P.night * (1 - 0.85 * cl);
+    if (starA > 0.01) {
+      ctx.fillStyle = '#fff';
+      for (const s of stars) {
+        ctx.globalAlpha = starA * (0.55 + 0.45 * Math.sin(s.ph + t * s.sp));
+        ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, TAU); ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    // Aurora strength follows the planetary Kp index.
+    const aur = P.night * (0.3 + 0.7 * Math.min((S.kp ?? 2) / 6, 1)) * (1 - 0.6 * cl);
+    if (aur > 0.02) {
+      ctx.globalCompositeOperation = 'lighter';
+      for (const c of curtains) {
+        for (let x = 0; x < W; x += 3) {
+          const u = x / W;
+          const y = HZ * (c.y + c.amp * Math.sin(u * c.f1 + t * c.s1 + c.p) + c.amp * 0.5 * Math.sin(u * c.f2 - t * c.s2));
+          const ray = 0.6 + 0.4 * Math.sin(u * c.f3 + t * c.s3 + c.p) * Math.sin(u * 13 - t * 0.19);
+          const h = c.h * HZ * (0.75 + 0.25 * Math.sin(u * c.f2 + t * c.s1 + c.p));
+          ctx.globalAlpha = aur * c.a * ray * Math.pow(Math.sin(u * Math.PI), 0.5);
+          ctx.drawImage(c.strip, x, y - h, 3, h * 1.12);
+        }
+      }
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.globalAlpha = 1;
+    }
+
+    // Today's sun path (x is time of day) and a hairline at the current time.
+    const sx = S.frac * W, sy = yOf(e);
+    ctx.strokeStyle = `rgba(255,255,255,${0.2 + 0.2 * P.day})`;
+    ctx.lineWidth = 1.2; ctx.lineCap = 'round'; ctx.setLineDash([0.1, 5]);
+    ctx.beginPath();
+    for (let i = 0; i <= 288; i++) {
+      const x = i / 288 * W, y = yOf(S.day.curve[i]);
+      i ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+    }
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = 'rgba(255,255,255,0.1)';
+    ctx.fillRect(sx - 0.5, 0, 1, HZ);
+
+    if (e > -10) {
+      const dim = 1 - 0.55 * cl, glowR = 110;
+      const gl = ctx.createRadialGradient(sx, sy, 0, sx, sy, glowR);
+      gl.addColorStop(0, rgb(P.sun, 0.6 * ramp(-10, -1, e) * dim));
+      gl.addColorStop(1, rgb(P.sun, 0));
+      ctx.fillStyle = gl; ctx.fillRect(sx - glowR, sy - glowR, glowR * 2, glowR * 2);
+      if (e > -2) {
+        ctx.fillStyle = rgb(P.sun, dim);
+        ctx.beginPath(); ctx.arc(sx, sy, 6.5 + 0.5 * Math.sin(t * 0.8), 0, TAU); ctx.fill();
+      }
+    }
+
+    if (cl > 0.12) {
+      ctx.globalAlpha = Math.min(1, cl) * (0.55 + 0.25 * P.day);
+      for (const b of blobs) {
+        const x = (b.x + t * b.v) % (W + 2 * b.s) - b.s;
+        ctx.drawImage(cloudSprite, x - b.s, b.y - b.s * 0.4, b.s * 2, b.s * 0.8);
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    const gg = ctx.createLinearGradient(0, HZ - 4, 0, H);
+    gg.addColorStop(0, rgb(P.ground2)); gg.addColorStop(1, rgb(P.ground));
+    ctx.fillStyle = gg;
+    ctx.beginPath(); ctx.moveTo(0, H);
+    for (let x = 0; x <= W + 8; x += 8) ctx.lineTo(x, groundY(x));
+    ctx.lineTo(W, H); ctx.fill();
+
+    // Spruce line: small in the middle so the low winter sun clears it.
+    ctx.fillStyle = rgb(P.tree);
+    ctx.beginPath();
+    for (const tr of trees) {
+      const x = tr.x, h = tr.h, w = h * 0.46, y = groundY(x) + 2;
+      ctx.moveTo(x, y - h);
+      ctx.lineTo(x + w * 0.3, y - h * 0.6); ctx.lineTo(x + w * 0.16, y - h * 0.6);
+      ctx.lineTo(x + w * 0.42, y - h * 0.3); ctx.lineTo(x + w * 0.24, y - h * 0.3);
+      ctx.lineTo(x + w * 0.5, y); ctx.lineTo(x - w * 0.5, y);
+      ctx.lineTo(x - w * 0.24, y - h * 0.3); ctx.lineTo(x - w * 0.42, y - h * 0.3);
+      ctx.lineTo(x - w * 0.16, y - h * 0.6); ctx.lineTo(x - w * 0.3, y - h * 0.6);
+      ctx.closePath();
+    }
+    ctx.fill();
+
+    if (isSnow(S.code)) {
+      ctx.fillStyle = 'rgba(255,255,255,0.85)';
+      for (const p of drops) {
+        const y = (p.y + t * 22 * p.v) % (H + 8) - 4;
+        const x = (p.x + 9 * Math.sin(t * 0.7 + p.ph) + t * 5) % W;
+        ctx.beginPath(); ctx.arc(x, y, 0.8 + p.v * 0.7, 0, TAU); ctx.fill();
+      }
+    } else if (isRain(S.code)) {
+      ctx.strokeStyle = `rgba(200,215,240,${0.22 + 0.2 * P.day})`;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      for (const p of drops) {
+        const y = (p.y + t * 260 * p.v) % (H + 20) - 10;
+        const x = (p.x + t * 40 * p.v) % (W + 10);
+        ctx.moveTo(x, y); ctx.lineTo(x - 1.6, y - 10 * p.v);
+      }
+      ctx.stroke();
+    }
+  }
+
+  let last = 0, seen = true;
+  function frame(ms) {
+    if (!seen || document.hidden) { running = false; return; }
+    if (ms - last > 30) { last = ms; draw(ms / 1000); }
+    requestAnimationFrame(frame);
+  }
+  function start() {
+    if (reduce) { draw(0); return; }
+    if (!running) { running = true; requestAnimationFrame(frame); }
+  }
+
+  build();
+  tick();
+  start();
+  setInterval(tick, 20000);
+  addEventListener('resize', () => { build(); if (!running) draw(0); });
+  document.addEventListener('visibilitychange', start);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(en => { seen = en[0].isIntersecting; if (seen) start(); }).observe(cv);
+  }
+
+  // Live data. Each source is optional: if a request fails, the static text stays.
+  async function get(url, minutes, type) {
+    const key = 'f0:' + url;
+    try {
+      const hit = JSON.parse(sessionStorage.getItem(key));
+      if (hit && Date.now() - hit.t < minutes * 60000) return hit.v;
+    } catch (_) {}
+    const ac = new AbortController(), timer = setTimeout(() => ac.abort(), 7000);
+    try {
+      const res = await fetch(url, { signal: ac.signal });
+      if (!res.ok) throw new Error(res.status);
+      const v = type === 'text' ? await res.text() : await res.json();
+      try { sessionStorage.setItem(key, JSON.stringify({ t: Date.now(), v })); } catch (_) {}
+      return v;
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  function ago(date) {
+    const s = (Date.now() - date) / 1000;
+    if (!isFinite(s)) return '';
+    if (s < 90) return 'just now';
+    if (s < 3600) return Math.round(s / 60) + 'm ago';
+    if (s < 86400) return Math.round(s / 3600) + 'h ago';
+    if (s < 86400 * 14) return Math.round(s / 86400) + 'd ago';
+    const sameYear = new Date(date).getFullYear() === new Date().getFullYear();
+    return new Date(date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: sameYear ? undefined : 'numeric' });
+  }
+
+  function live(id, a, b) {
+    const el = $(id), l1 = el.querySelector('.l1');
+    if (l1) { l1.textContent = a; el.querySelector('.l2').textContent = b || ''; }
+    else el.textContent = a;
+    el.classList.add('on');
+  }
+
+  const jobs = {
+    async weather() {
+      const w = await get(`https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LON}&current=temperature_2m,weather_code,cloud_cover`, 10);
+      S.temp = w.current.temperature_2m;
+      S.code = knob('code') ?? w.current.weather_code;
+      S.cloud = (knob('cloud') ?? w.current.cloud_cover) / 100;
+      tick();
+    },
+    async aurora() {
+      const rows = await get('https://services.swpc.noaa.gov/products/noaa-planetary-k-index.json', 20);
+      const row = rows[rows.length - 1], kp = +(Array.isArray(row) ? row[1] : row.Kp);
+      if (isFinite(kp)) { S.kp = knob('kp') ?? kp; tick(); }
+    },
+    async hewn() {
+      const rel = await get('https://api.github.com/repos/hewntools/hewn/releases/latest', 15);
+      live('hewn-live', rel.tag_name, 'released ' + ago(Date.parse(rel.published_at)));
+    },
+    async brimside() {
+      const xml = new DOMParser().parseFromString(await get('https://brimside.com/rss/', 30, 'text'), 'text/xml');
+      const item = xml.querySelector('item');
+      live('brim-live', item.querySelector('title').textContent.trim(), ago(Date.parse(item.querySelector('pubDate').textContent)));
+      const media = item.getElementsByTagName('media:content')[0], src = media && media.getAttribute('url');
+      const base = 'https://brimside.com/content/images/';
+      if (src && src.startsWith(base)) {
+        const img = $('brim-thumb');
+        img.addEventListener('load', () => { img.hidden = false; });
+        img.src = src.includes('/size/') ? src : base + 'size/w300/' + src.slice(base.length);
+      }
+    },
+    async github() {
+      const evs = await get('https://api.github.com/users/forsington/events/public?per_page=30', 15);
+      const ev = evs.reduce((a, b) => (a.created_at > b.created_at ? a : b));
+      const repo = ((ev.repo && ev.repo.name) || '').split('/').pop(), p = ev.payload || {};
+      const what = {
+        PushEvent: 'pushed to',
+        PullRequestEvent: (['opened', 'merged', 'closed', 'reopened'].includes(p.action) ? p.action : 'updated') + ' a PR in',
+        CreateEvent: `new ${p.ref_type || 'branch'} in`,
+        ReleaseEvent: 'released',
+        IssuesEvent: 'issue in',
+        IssueCommentEvent: 'commented in',
+        PullRequestReviewEvent: 'reviewed in',
+        WatchEvent: 'starred',
+        ForkEvent: 'forked',
+      }[ev.type] || 'active in';
+      live('gh-live', `${what} ${repo} ${ago(Date.parse(ev.created_at))}`);
+    },
+  };
+  for (const job of Object.values(jobs)) job().catch(() => {});
+})();
+</script>
+</body>
+</html>
