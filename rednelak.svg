@@ -1,0 +1,33 @@
+<svg width="180" height="180" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    @media (prefers-color-scheme: light) {
+      .background { fill: #1a1a1a; }
+      .calendar-bg { fill: white; }
+      .calendar-header { fill: #dc2626; }
+      .calendar-ring { fill: #666; }
+      .calendar-text { fill: #1a1a1a; }
+    }
+    @media (prefers-color-scheme: dark) {
+      .background { fill: white; }
+      .calendar-bg { fill: #1a1a1a; }
+      .calendar-header { fill: #dc2626; }
+      .calendar-ring { fill: #999; }
+      .calendar-text { fill: white; }
+    }
+  </style>
+  <rect class="background" width="180" height="180" rx="37" />
+  
+  <!-- Calendar body -->
+  <rect class="calendar-bg" x="30" y="45" width="120" height="110" rx="12" />
+  
+  <!-- Calendar header (red top) -->
+  <rect class="calendar-header" x="30" y="45" width="120" height="35" rx="12" />
+  <rect class="calendar-header" x="30" y="65" width="120" height="15" />
+  
+  <!-- Calendar rings -->
+  <rect class="calendar-ring" x="55" y="35" width="10" height="25" rx="3" />
+  <rect class="calendar-ring" x="115" y="35" width="10" height="25" rx="3" />
+  
+  <!-- Day number "13" centered -->
+  <text class="calendar-text" x="90" y="130" font-family="system-ui, sans-serif" font-size="52" font-weight="700" text-anchor="middle">13</text>
+</svg>
