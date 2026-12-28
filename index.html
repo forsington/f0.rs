@@ -148,7 +148,7 @@
     a:hover .arr { opacity: 1; transform: translate(8px, -65%); }
   }
 
-  /* What I make: Hewn has the wide side. Milky Way Atlas and the small ones share the narrow side. */
+  /* What I make: Hewn has the wide side. StarDB and the small ones share the narrow side. */
   .make { display: grid; gap: 1.6rem; }
   .hewn {
     display: flex;
@@ -179,17 +179,18 @@
   .hewn .shot { height: auto; margin-top: 1rem; border: 1px solid var(--line); border-radius: 8px; }
 
   .rest { display: flex; flex-direction: column; min-width: 0; }
-  .atlas { display: flex; flex: 1; flex-direction: column; }
-  .atlas .shot { height: 120px; border-radius: 10px; }
-  .atlas .t { align-self: flex-start; margin-top: 0.6rem; font-weight: 600; }
-  .atlas .s { font-size: 0.9rem; }
+  .stardb { display: flex; flex: 1; flex-direction: column; }
+  .stardb .shot { height: 120px; border-radius: 10px; }
+  .stardb .t { align-self: flex-start; margin-top: 0.6rem; font-weight: 600; }
+  .stardb .s { font-size: 0.9rem; }
+  .stardb .live { margin-top: 0.1rem; }
   .minor { margin: 1rem 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
   .minor a { display: flex; align-items: center; gap: 0.6rem; padding: 0.42rem 0; font-size: 0.95rem; }
   .minor .logo { width: 20px; height: 20px; }
   @media (min-width: 34rem) {
     .make { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
-    /* The atlas picture takes whatever height is left, so both sides end on one line. */
-    .atlas .shot { flex: 1; height: 0; min-height: 110px; }
+    /* The StarDB picture takes whatever height is left, so both sides end on one line. */
+    .stardb .shot { flex: 1 1 0px; height: 0; min-height: 110px; }
     .minor li:last-child a { padding-bottom: 0; }
   }
 
@@ -337,10 +338,11 @@
           <img class="shot" src="hewn-home.jpg" width="900" height="549" alt="Hewn’s Home with its apps and widgets">
         </a>
         <div class="rest">
-          <a class="atlas" href="https://milkywayatlas.space" target="_blank" rel="noopener">
+          <a class="stardb" href="https://stardb.space" target="_blank" rel="noopener">
             <img class="shot" src="atlas-wide.jpg" width="720" height="450" alt="">
-            <span class="t n">Milky Way Atlas<span class="arr" aria-hidden="true">↗</span></span>
-            <span class="s">16.7 million measured stars in 3D</span>
+            <span class="t n">StarDB<span class="arr" aria-hidden="true">↗</span></span>
+            <span class="s">1.11 billion real stars in 3D</span>
+            <span class="live" id="stardb-live"><span class="l1"></span><span class="l2"></span></span>
           </a>
           <ul class="minor">
             <li><a href="https://oldground.f0.rs" target="_blank" rel="noopener"><img class="logo" src="oldground.svg" width="20" height="20" alt=""><span class="t n">Old Ground<span class="arr" aria-hidden="true">↗</span></span></a></li>
@@ -745,6 +747,10 @@
     async hewn() {
       const rel = await get('https://api.github.com/repos/hewntools/hewn/releases/latest', 15);
       live('hewn-live', rel.tag_name, 'released ' + ago(Date.parse(rel.published_at)));
+    },
+    async stardb() {
+      const rel = await get('https://api.github.com/repos/forsington/stardb/releases/latest', 15);
+      live('stardb-live', rel.tag_name, 'released ' + ago(Date.parse(rel.published_at)));
     },
     // The three newest posts of both blogs. A feed that fails keeps the posts the page already shows for it.
     async posts() {
