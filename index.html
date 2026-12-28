@@ -7,7 +7,7 @@
 <meta name="description" content="Hampus Fors. Engineering manager in Umeå, Sweden. Builds Hewn, writes at Brimside.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f7f5f0" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0b0e17" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://f0.rs/">
 <meta property="og:type" content="profile">
 <meta property="og:title" content="Hampus Fors">
@@ -15,7 +15,7 @@
 <meta property="og:url" content="https://f0.rs/">
 <meta property="og:image" content="https://f0.rs/avatar.jpg">
 <meta name="twitter:card" content="summary">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0e17'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia,serif' font-size='32' font-weight='700' fill='%23e9e6df'%3Ef%3Ctspan fill='%23f2c230'%3E0%3C/tspan%3E%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0a'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Iowan%20Old%20Style,Palatino%20Linotype,Palatino,Book%20Antiqua,Times%20New%20Roman,serif' font-size='36' font-weight='700' fill='%23e9e6df'%3Ef%3Ctspan fill='%23f2c230'%3E0%3C/tspan%3E%3C/text%3E%3C/svg%3E">
 <style>
   :root {
     --bg: #f7f5f0;
@@ -24,16 +24,17 @@
     --line: #e2ded4;
     --accent: #7d5e00;
     --tint: #f0eee7;
+    --row: 3rem;
     --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #0b0e17;
+      --bg: #0a0a0a;
       --fg: #e9e6df;
-      --muted: #9b9ca8;
-      --line: #222739;
+      --muted: #9c9c9c;
+      --line: #212121;
       --accent: #f2c230;
-      --tint: #121622;
+      --tint: #111111;
     }
   }
   * { box-sizing: border-box; }
@@ -59,8 +60,9 @@
   }
 
   /* Narrow: one column, with the links elsewhere after the sections. */
-  .side { display: contents; }
-  .body { order: 1; margin-top: 2.6rem; }
+  .making, .writing, .blogs { order: 1; }
+  .making { margin-top: 2.6rem; }
+  .writing { margin-top: 3.2rem; }
   .rows { order: 2; margin-top: 2.8rem; }
   footer { order: 3; }
 
@@ -69,7 +71,7 @@
     height: 210px;
     overflow: hidden;
     border-radius: 16px;
-    background: linear-gradient(#04060f, #0c1428 80%, #161c2e 80%);
+    background: linear-gradient(#010206, #060a16 80%, #0c0f1a 80%);
   }
   .sky canvas { display: block; width: 100%; height: 100%; }
   .who {
@@ -121,9 +123,7 @@
     font: 600 1.6rem/1.2 var(--serif);
     letter-spacing: -0.01em;
   }
-  section + section { margin-top: 3.2rem; }
-
-  .body a, .rows a { text-decoration: none; }
+  section a, .blogs a, .rows a { text-decoration: none; }
   .logo { flex: none; width: 40px; height: 40px; }
   .t { transition: color 0.2s; }
   a:hover .t { color: var(--accent); }
@@ -176,12 +176,21 @@
   .live.on { opacity: 1; }
   .live .l2 { color: var(--muted); }
   .shot { display: block; width: 100%; object-fit: cover; }
-  .hewn .shot { height: auto; margin-top: 1rem; border: 1px solid var(--line); border-radius: 8px; }
+  .hewn .shot {
+    flex: 1 0 auto;
+    height: auto;
+    margin-top: 1rem;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    object-position: left top;
+  }
 
   .rest { display: flex; flex-direction: column; min-width: 0; }
   .stardb { display: flex; flex: 1; flex-direction: column; }
   .stardb .shot { height: 120px; border-radius: 10px; }
-  .stardb .t { align-self: flex-start; margin-top: 0.6rem; font-weight: 600; }
+  .stardb .head { gap: 0.6rem; margin-top: 0.6rem; }
+  .stardb .logo { width: 20px; height: 20px; }
+  .stardb .t { font-weight: 600; }
   .stardb .s { font-size: 0.9rem; }
   .stardb .live { margin-top: 0.1rem; }
   .minor { margin: 1rem 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
@@ -196,13 +205,15 @@
 
   /* What I write: the three newest posts of both blogs, then the blogs side by side. */
   .posts { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
-  .posts li { border-bottom: 1px solid var(--line); }
+  /* A post and a link elsewhere are rows of one height, so their lines meet when the lists stand side by side. */
+  .posts li, .rows li { display: flex; min-height: var(--row); border-bottom: 1px solid var(--line); }
+  .posts a, .rows a { flex: 1; min-width: 0; padding: 0.4rem 0; }
   .posts a {
     display: grid;
     grid-template-columns: 6.5rem minmax(0, 1fr) auto;
+    align-content: center;
     align-items: baseline;
     column-gap: 1rem;
-    padding: 0.7rem 0;
   }
   .posts time, .posts .src { color: var(--muted); font-size: 0.85rem; font-variant-numeric: tabular-nums; }
   .posts .t { font: 1.15rem/1.35 var(--serif); }
@@ -228,8 +239,7 @@
     border-top: 1px solid var(--line);
     font-size: 0.85rem;
   }
-  .rows li { border-bottom: 1px solid var(--line); }
-  .rows a { display: flex; align-items: center; gap: 0.6rem; padding: 0.5rem 0; }
+  .rows a { display: flex; align-items: center; gap: 0.6rem; }
   .ic {
     flex: none;
     width: 26px;
@@ -271,22 +281,25 @@
     .credit { text-align: left; }
   }
 
-  /* Wide: who on the left, sections on the right. */
+  /* Wide: who on the left, sections on the right, on three shared rows so that the lines of both sides meet.
+     Row 1: who and what I make. Row 2: the links elsewhere and the posts. Row 3: the mark and the blogs. */
   @media (min-width: 62rem) {
     main {
       display: grid;
       grid-template-columns: 21rem minmax(0, 38rem);
-      grid-template-rows: auto 1fr;
       column-gap: 4rem;
       justify-content: center;
-      align-items: start;
       max-width: none;
       padding-top: 3rem;
     }
-    .side { display: block; grid-column: 1; grid-row: 1 / span 2; }
-    .body { grid-column: 2; grid-row: 1; margin-top: 0; }
-    footer { grid-column: 2; grid-row: 2; align-self: end; }
-    .rows { margin-top: 1.8rem; }
+    .id { grid-area: 1 / 1; padding-bottom: 1.6rem; }
+    .making { grid-area: 1 / 2; display: flex; flex-direction: column; margin-top: 0; }
+    .make { flex: 1; }
+    /* One pixel up, so the first line of the links lies on the bottom edge of the Hewn panel. */
+    .rows { grid-area: 2 / 1; align-self: end; margin-top: -1px; }
+    .writing { grid-area: 2 / 2; align-self: end; margin-top: 0; }
+    footer { grid-area: 3 / 1; align-self: center; align-items: center; margin-top: 1.15rem; }
+    .blogs { grid-area: 3 / 2; }
     h1 { font-size: 2.2rem; }
     .lede { font-size: 1.05rem; }
   }
@@ -294,7 +307,7 @@
 </head>
 <body>
 <main>
-  <div class="side">
+  <div class="id">
     <figure class="sky"><canvas id="sky" role="img" aria-label="The sky over Umeå right now: sun position, weather and aurora"></canvas></figure>
 
     <div class="who">
@@ -304,75 +317,73 @@
 
     <h1 aria-label="Hampus Fors"><span class="name" aria-hidden="true"><span class="real">Hampus Fors</span><span class="alt">hampus f<b>0</b>.rs</span></span></h1>
     <p class="lede">Engineering manager in Umeå, Sweden. I build Hewn and write at Brimside.</p>
-
-    <ul class="rows">
-      <li><a href="https://github.com/forsington" target="_blank" rel="me noopener">
-        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
-        <span class="t">GitHub</span><span class="d" id="gh-live">forsington</span><span class="arr" aria-hidden="true">↗</span></a></li>
-      <li><a href="https://huggingface.co/forsington" target="_blank" rel="me noopener">
-        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.025 1.13c-5.77 0-10.449 4.647-10.449 10.378 0 1.112.178 2.181.503 3.185.064-.222.203-.444.416-.577a.96.96 0 0 1 .524-.15c.293 0 .584.124.84.284.278.173.48.408.71.694.226.282.458.611.684.951v-.014c.017-.324.106-.622.264-.874s.403-.487.762-.543c.3-.047.596.06.787.203s.31.313.4.467c.15.257.212.468.233.542.01.026.653 1.552 1.657 2.54.616.605 1.01 1.223 1.082 1.912.055.537-.096 1.059-.38 1.572.637.121 1.294.187 1.967.187.657 0 1.298-.063 1.921-.178-.287-.517-.44-1.041-.384-1.581.07-.69.465-1.307 1.081-1.913 1.004-.987 1.647-2.513 1.657-2.539.021-.074.083-.285.233-.542.09-.154.208-.323.4-.467a1.08 1.08 0 0 1 .787-.203c.359.056.604.29.762.543s.247.55.265.874v.015c.225-.34.457-.67.683-.952.23-.286.432-.52.71-.694.257-.16.547-.284.84-.285a.97.97 0 0 1 .524.151c.228.143.373.388.43.625l.006.04a10.3 10.3 0 0 0 .534-3.273c0-5.731-4.678-10.378-10.449-10.378M8.327 6.583a1.5 1.5 0 0 1 .713.174 1.487 1.487 0 0 1 .617 2.013c-.183.343-.762-.214-1.102-.094-.38.134-.532.914-.917.71a1.487 1.487 0 0 1 .69-2.803m7.486 0a1.487 1.487 0 0 1 .689 2.803c-.385.204-.536-.576-.916-.71-.34-.12-.92.437-1.103.094a1.487 1.487 0 0 1 .617-2.013 1.5 1.5 0 0 1 .713-.174m-10.68 1.55a.96.96 0 1 1 0 1.921.96.96 0 0 1 0-1.92m13.838 0a.96.96 0 1 1 0 1.92.96.96 0 0 1 0-1.92M8.489 11.458c.588.01 1.965 1.157 3.572 1.164 1.607-.007 2.984-1.155 3.572-1.164.196-.003.305.12.305.454 0 .886-.424 2.328-1.563 3.202-.22-.756-1.396-1.366-1.63-1.32q-.011.001-.02.006l-.044.026-.01.008-.03.024q-.018.017-.035.036l-.032.04a1 1 0 0 0-.058.09l-.014.025q-.049.088-.11.19a1 1 0 0 1-.083.116 1.2 1.2 0 0 1-.173.18q-.035.029-.075.058a1.3 1.3 0 0 1-.251-.243 1 1 0 0 1-.076-.107c-.124-.193-.177-.363-.337-.444-.034-.016-.104-.008-.2.022q-.094.03-.216.087-.06.028-.125.063l-.13.074q-.067.04-.136.086a3 3 0 0 0-.135.096 3 3 0 0 0-.26.219 2 2 0 0 0-.12.121 2 2 0 0 0-.106.128l-.002.002a2 2 0 0 0-.09.132l-.001.001a1.2 1.2 0 0 0-.105.212q-.013.036-.024.073c-1.139-.875-1.563-2.317-1.563-3.203 0-.334.109-.457.305-.454m.836 10.354c.824-1.19.766-2.082-.365-3.194-1.13-1.112-1.789-2.738-1.789-2.738s-.246-.945-.806-.858-.97 1.499.202 2.362c1.173.864-.233 1.45-.685.64-.45-.812-1.683-2.896-2.322-3.295s-1.089-.175-.938.647 2.822 2.813 2.562 3.244-1.176-.506-1.176-.506-2.866-2.567-3.49-1.898.473 1.23 2.037 2.16c1.564.932 1.686 1.178 1.464 1.53s-3.675-2.511-4-1.297c-.323 1.214 3.524 1.567 3.287 2.405-.238.839-2.71-1.587-3.216-.642-.506.946 3.49 2.056 3.522 2.064 1.29.33 4.568 1.028 5.713-.624m5.349 0c-.824-1.19-.766-2.082.365-3.194 1.13-1.112 1.789-2.738 1.789-2.738s.246-.945.806-.858.97 1.499-.202 2.362c-1.173.864.233 1.45.685.64.451-.812 1.683-2.896 2.322-3.295s1.089-.175.938.647-2.822 2.813-2.562 3.244 1.176-.506 1.176-.506 2.866-2.567 3.49-1.898-.473 1.23-2.037 2.16c-1.564.932-1.686 1.178-1.464 1.53s3.675-2.511 4-1.297c.323 1.214-3.524 1.567-3.287 2.405.238.839 2.71-1.587 3.216-.642.506.946-3.49 2.056-3.522 2.064-1.29.33-4.568 1.028-5.713-.624"/></svg>
-        <span class="t">Hugging Face</span><span class="d">forsington</span><span class="arr" aria-hidden="true">↗</span></a></li>
-      <li><a href="https://x.com/forsington" target="_blank" rel="me noopener">
-        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>
-        <span class="t">X</span><span class="d">@forsington</span><span class="arr" aria-hidden="true">↗</span></a></li>
-      <li><a href="https://www.linkedin.com/in/hampus-fors-43841183/" target="_blank" rel="me noopener">
-        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-        <span class="t">LinkedIn</span><span class="d">Hampus Fors</span><span class="arr" aria-hidden="true">↗</span></a></li>
-      <li><a href="https://www.hampus.dev/" target="_blank" rel="me noopener">
-        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span class="t">Resume</span><span class="d">hampus.dev</span><span class="arr" aria-hidden="true">↗</span></a></li>
-    </ul>
   </div>
 
-  <div class="body">
-    <section>
-      <h2>What I make</h2>
-      <div class="make">
-        <a class="hewn" href="https://hewn.tools" target="_blank" rel="noopener">
-          <span class="head">
-            <svg class="logo" viewBox="0 0 34 34" aria-hidden="true"><defs><linearGradient id="hewn-leaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c0e160"/><stop offset=".5" stop-color="#93d051"/><stop offset="1" stop-color="#60ba58"/></linearGradient></defs><g id="hewn-mark"><rect width="34" height="34" rx="9.5" fill="url(#hewn-leaf)"/><g fill="#101a05"><rect x="5" y="5" width="4" height="4" rx=".4"/><rect x="10" y="5" width="4" height="4" rx=".4"/><rect x="25" y="5" width="4" height="4" rx=".4"/><rect x="10" y="10" width="4" height="4" rx=".4"/><rect x="25" y="10" width="4" height="4" rx=".4"/><rect x="10" y="15" width="4" height="4" rx=".4"/><rect x="15" y="15" width="4" height="4" rx=".4"/><rect x="20" y="15" width="4" height="4" rx=".4"/><rect x="25" y="15" width="4" height="4" rx=".4"/><rect x="10" y="20" width="4" height="4" rx=".4"/><rect x="25" y="20" width="4" height="4" rx=".4"/><rect x="10" y="25" width="4" height="4" rx=".4"/><rect x="25" y="25" width="4" height="4" rx=".4"/></g></g></svg>
-            <span class="t n">Hewn<span class="arr" aria-hidden="true">↗</span></span>
-          </span>
-          <span class="s">Your agents build software for you. Give them somewhere to run it.</span>
-          <span class="live" id="hewn-live"><span class="l1"></span><span class="l2"></span></span>
-          <img class="shot" src="hewn-home.jpg" width="900" height="549" alt="Hewn’s Home with its apps and widgets">
+  <ul class="rows">
+    <li><a href="https://github.com/forsington" target="_blank" rel="me noopener">
+      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+      <span class="t">GitHub</span><span class="d" id="gh-live">forsington</span><span class="arr" aria-hidden="true">↗</span></a></li>
+    <li><a href="https://huggingface.co/forsington" target="_blank" rel="me noopener">
+      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.025 1.13c-5.77 0-10.449 4.647-10.449 10.378 0 1.112.178 2.181.503 3.185.064-.222.203-.444.416-.577a.96.96 0 0 1 .524-.15c.293 0 .584.124.84.284.278.173.48.408.71.694.226.282.458.611.684.951v-.014c.017-.324.106-.622.264-.874s.403-.487.762-.543c.3-.047.596.06.787.203s.31.313.4.467c.15.257.212.468.233.542.01.026.653 1.552 1.657 2.54.616.605 1.01 1.223 1.082 1.912.055.537-.096 1.059-.38 1.572.637.121 1.294.187 1.967.187.657 0 1.298-.063 1.921-.178-.287-.517-.44-1.041-.384-1.581.07-.69.465-1.307 1.081-1.913 1.004-.987 1.647-2.513 1.657-2.539.021-.074.083-.285.233-.542.09-.154.208-.323.4-.467a1.08 1.08 0 0 1 .787-.203c.359.056.604.29.762.543s.247.55.265.874v.015c.225-.34.457-.67.683-.952.23-.286.432-.52.71-.694.257-.16.547-.284.84-.285a.97.97 0 0 1 .524.151c.228.143.373.388.43.625l.006.04a10.3 10.3 0 0 0 .534-3.273c0-5.731-4.678-10.378-10.449-10.378M8.327 6.583a1.5 1.5 0 0 1 .713.174 1.487 1.487 0 0 1 .617 2.013c-.183.343-.762-.214-1.102-.094-.38.134-.532.914-.917.71a1.487 1.487 0 0 1 .69-2.803m7.486 0a1.487 1.487 0 0 1 .689 2.803c-.385.204-.536-.576-.916-.71-.34-.12-.92.437-1.103.094a1.487 1.487 0 0 1 .617-2.013 1.5 1.5 0 0 1 .713-.174m-10.68 1.55a.96.96 0 1 1 0 1.921.96.96 0 0 1 0-1.92m13.838 0a.96.96 0 1 1 0 1.92.96.96 0 0 1 0-1.92M8.489 11.458c.588.01 1.965 1.157 3.572 1.164 1.607-.007 2.984-1.155 3.572-1.164.196-.003.305.12.305.454 0 .886-.424 2.328-1.563 3.202-.22-.756-1.396-1.366-1.63-1.32q-.011.001-.02.006l-.044.026-.01.008-.03.024q-.018.017-.035.036l-.032.04a1 1 0 0 0-.058.09l-.014.025q-.049.088-.11.19a1 1 0 0 1-.083.116 1.2 1.2 0 0 1-.173.18q-.035.029-.075.058a1.3 1.3 0 0 1-.251-.243 1 1 0 0 1-.076-.107c-.124-.193-.177-.363-.337-.444-.034-.016-.104-.008-.2.022q-.094.03-.216.087-.06.028-.125.063l-.13.074q-.067.04-.136.086a3 3 0 0 0-.135.096 3 3 0 0 0-.26.219 2 2 0 0 0-.12.121 2 2 0 0 0-.106.128l-.002.002a2 2 0 0 0-.09.132l-.001.001a1.2 1.2 0 0 0-.105.212q-.013.036-.024.073c-1.139-.875-1.563-2.317-1.563-3.203 0-.334.109-.457.305-.454m.836 10.354c.824-1.19.766-2.082-.365-3.194-1.13-1.112-1.789-2.738-1.789-2.738s-.246-.945-.806-.858-.97 1.499.202 2.362c1.173.864-.233 1.45-.685.64-.45-.812-1.683-2.896-2.322-3.295s-1.089-.175-.938.647 2.822 2.813 2.562 3.244-1.176-.506-1.176-.506-2.866-2.567-3.49-1.898.473 1.23 2.037 2.16c1.564.932 1.686 1.178 1.464 1.53s-3.675-2.511-4-1.297c-.323 1.214 3.524 1.567 3.287 2.405-.238.839-2.71-1.587-3.216-.642-.506.946 3.49 2.056 3.522 2.064 1.29.33 4.568 1.028 5.713-.624m5.349 0c-.824-1.19-.766-2.082.365-3.194 1.13-1.112 1.789-2.738 1.789-2.738s.246-.945.806-.858.97 1.499-.202 2.362c-1.173.864.233 1.45.685.64.451-.812 1.683-2.896 2.322-3.295s1.089-.175.938.647-2.822 2.813-2.562 3.244 1.176-.506 1.176-.506 2.866-2.567 3.49-1.898-.473 1.23-2.037 2.16c-1.564.932-1.686 1.178-1.464 1.53s3.675-2.511 4-1.297c.323 1.214-3.524 1.567-3.287 2.405.238.839 2.71-1.587 3.216-.642.506.946-3.49 2.056-3.522 2.064-1.29.33-4.568 1.028-5.713-.624"/></svg>
+      <span class="t">Hugging Face</span><span class="d">forsington</span><span class="arr" aria-hidden="true">↗</span></a></li>
+    <li><a href="https://x.com/forsington" target="_blank" rel="me noopener">
+      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>
+      <span class="t">X</span><span class="d">@forsington</span><span class="arr" aria-hidden="true">↗</span></a></li>
+    <li><a href="https://www.linkedin.com/in/hampus-fors-43841183/" target="_blank" rel="me noopener">
+      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+      <span class="t">LinkedIn</span><span class="d">Hampus Fors</span><span class="arr" aria-hidden="true">↗</span></a></li>
+    <li><a href="https://www.hampus.dev/" target="_blank" rel="me noopener">
+      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="t">Resume</span><span class="d">hampus.dev</span><span class="arr" aria-hidden="true">↗</span></a></li>
+  </ul>
+  <section class="making">
+    <h2>What I make</h2>
+    <div class="make">
+      <a class="hewn" href="https://hewn.tools" target="_blank" rel="noopener">
+        <span class="head">
+          <svg class="logo" viewBox="0 0 34 34" aria-hidden="true"><defs><linearGradient id="hewn-leaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c0e160"/><stop offset=".5" stop-color="#93d051"/><stop offset="1" stop-color="#60ba58"/></linearGradient></defs><g id="hewn-mark"><rect width="34" height="34" rx="9.5" fill="url(#hewn-leaf)"/><g fill="#101a05"><rect x="5" y="5" width="4" height="4" rx=".4"/><rect x="10" y="5" width="4" height="4" rx=".4"/><rect x="25" y="5" width="4" height="4" rx=".4"/><rect x="10" y="10" width="4" height="4" rx=".4"/><rect x="25" y="10" width="4" height="4" rx=".4"/><rect x="10" y="15" width="4" height="4" rx=".4"/><rect x="15" y="15" width="4" height="4" rx=".4"/><rect x="20" y="15" width="4" height="4" rx=".4"/><rect x="25" y="15" width="4" height="4" rx=".4"/><rect x="10" y="20" width="4" height="4" rx=".4"/><rect x="25" y="20" width="4" height="4" rx=".4"/><rect x="10" y="25" width="4" height="4" rx=".4"/><rect x="25" y="25" width="4" height="4" rx=".4"/></g></g></svg>
+          <span class="t n">Hewn<span class="arr" aria-hidden="true">↗</span></span>
+        </span>
+        <span class="s">Your agents build software for you. Give them somewhere to run it.</span>
+        <span class="live" id="hewn-live"><span class="l1"></span><span class="l2"></span></span>
+        <img class="shot" src="hewn-home.jpg" width="900" height="549" alt="Hewn’s Home with its apps and widgets">
+      </a>
+      <div class="rest">
+        <a class="stardb" href="https://stardb.space" target="_blank" rel="noopener">
+          <img class="shot" src="atlas-wide.jpg" width="720" height="450" alt="">
+          <span class="head"><img class="logo" src="stardb.svg" width="20" height="20" alt=""><span class="t n">StarDB<span class="arr" aria-hidden="true">↗</span></span></span>
+          <span class="s">1.11 billion real stars in 3D</span>
+          <span class="live" id="stardb-live"><span class="l1"></span><span class="l2"></span></span>
         </a>
-        <div class="rest">
-          <a class="stardb" href="https://stardb.space" target="_blank" rel="noopener">
-            <img class="shot" src="atlas-wide.jpg" width="720" height="450" alt="">
-            <span class="t n">StarDB<span class="arr" aria-hidden="true">↗</span></span>
-            <span class="s">1.11 billion real stars in 3D</span>
-            <span class="live" id="stardb-live"><span class="l1"></span><span class="l2"></span></span>
-          </a>
-          <ul class="minor">
-            <li><a href="https://oldground.f0.rs" target="_blank" rel="noopener"><img class="logo" src="oldground.svg" width="20" height="20" alt=""><span class="t n">Old Ground<span class="arr" aria-hidden="true">↗</span></span></a></li>
-            <li><a href="https://commonplace.f0.rs" target="_blank" rel="noopener"><img class="logo" src="commonplace.svg" width="20" height="20" alt=""><span class="t n">Commonplace<span class="arr" aria-hidden="true">↗</span></span></a></li>
-            <li><a href="https://aurora.f0.rs" target="_blank" rel="noopener"><img class="logo" src="aurora.svg" width="20" height="20" alt=""><span class="t n">Aurora Here<span class="arr" aria-hidden="true">↗</span></span></a></li>
-            <li><a href="https://rednelak.se" target="_blank" rel="noopener"><img class="logo" src="rednelak.svg" width="20" height="20" alt=""><span class="t n">Rednelak<span class="arr" aria-hidden="true">↗</span></span></a></li>
-          </ul>
-        </div>
+        <ul class="minor">
+          <li><a href="https://oldground.f0.rs" target="_blank" rel="noopener"><img class="logo" src="oldground.svg" width="20" height="20" alt=""><span class="t n">Old Ground<span class="arr" aria-hidden="true">↗</span></span></a></li>
+          <li><a href="https://commonplace.f0.rs" target="_blank" rel="noopener"><img class="logo" src="commonplace.svg" width="20" height="20" alt=""><span class="t n">Commonplace<span class="arr" aria-hidden="true">↗</span></span></a></li>
+          <li><a href="https://aurora.f0.rs" target="_blank" rel="noopener"><img class="logo" src="aurora.svg" width="20" height="20" alt=""><span class="t n">Aurora Here<span class="arr" aria-hidden="true">↗</span></span></a></li>
+          <li><a href="https://rednelak.se" target="_blank" rel="noopener"><img class="logo" src="rednelak.svg" width="20" height="20" alt=""><span class="t n">Rednelak<span class="arr" aria-hidden="true">↗</span></span></a></li>
+        </ul>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section>
-      <h2>What I write</h2>
-      <ul class="posts" id="posts">
-        <li><a href="https://brimside.com/idle-loops/" target="_blank" rel="noopener"><time datetime="2026-06-19T21:16:59Z">19 Jun 2026</time><span class="t">Idle Loops</span><span class="src">Brimside</span><span class="arr" aria-hidden="true">↗</span></a></li>
-        <li><a href="https://brimside.com/soulgazing/" target="_blank" rel="noopener"><time datetime="2026-06-18T14:56:57Z">18 Jun 2026</time><span class="t">Soulgazing</span><span class="src">Brimside</span><span class="arr" aria-hidden="true">↗</span></a></li>
-        <li><a href="https://brimside.com/diesen-weg/" target="_blank" rel="noopener"><time datetime="2026-06-17T22:43:51Z">18 Jun 2026</time><span class="t">Diesen Weg</span><span class="src">Brimside</span><span class="arr" aria-hidden="true">↗</span></a></li>
-      </ul>
-      <ul class="blogs">
-        <li><a href="https://brimside.com" target="_blank" rel="me noopener">
-          <img class="logo" src="brimside.png" width="32" height="32" alt="">
-          <span class="what"><span class="t n">Brimside<span class="arr" aria-hidden="true">↗</span></span><span class="s">Thoughts from a wandering mind</span></span>
-        </a></li>
-        <li><a href="https://hewn.tools/blog" target="_blank" rel="noopener">
-          <svg class="logo" viewBox="0 0 34 34" aria-hidden="true"><use href="#hewn-mark"/></svg>
-          <span class="what"><span class="t n">Hewn blog<span class="arr" aria-hidden="true">↗</span></span><span class="s">Notes from the workbench</span></span>
-        </a></li>
-      </ul>
-    </section>
-  </div>
+  <section class="writing">
+    <h2>What I write</h2>
+    <ul class="posts" id="posts">
+      <li><a href="https://brimside.com/idle-loops/" target="_blank" rel="noopener"><time datetime="2026-06-19T21:16:59Z">19 Jun 2026</time><span class="t">Idle Loops</span><span class="src">Brimside</span><span class="arr" aria-hidden="true">↗</span></a></li>
+      <li><a href="https://brimside.com/soulgazing/" target="_blank" rel="noopener"><time datetime="2026-06-18T14:56:57Z">18 Jun 2026</time><span class="t">Soulgazing</span><span class="src">Brimside</span><span class="arr" aria-hidden="true">↗</span></a></li>
+      <li><a href="https://brimside.com/diesen-weg/" target="_blank" rel="noopener"><time datetime="2026-06-17T22:43:51Z">18 Jun 2026</time><span class="t">Diesen Weg</span><span class="src">Brimside</span><span class="arr" aria-hidden="true">↗</span></a></li>
+    </ul>
+  </section>
+
+  <ul class="blogs">
+    <li><a href="https://brimside.com" target="_blank" rel="me noopener">
+      <img class="logo" src="brimside.png" width="32" height="32" alt="">
+      <span class="what"><span class="t n">Brimside<span class="arr" aria-hidden="true">↗</span></span><span class="s">Thoughts from a wandering mind</span></span>
+    </a></li>
+    <li><a href="https://hewn.tools/blog" target="_blank" rel="noopener">
+      <svg class="logo" viewBox="0 0 34 34" aria-hidden="true"><use href="#hewn-mark"/></svg>
+      <span class="what"><span class="t n">Hewn blog<span class="arr" aria-hidden="true">↗</span></span><span class="s">Notes from the workbench</span></span>
+    </a></li>
+  </ul>
 
   <footer>
     <span class="mark">f<b>0</b>.rs</span>
@@ -522,8 +533,8 @@
 
   // Sky colour by sun elevation: [degrees, zenith, middle, horizon].
   const SKY = [
-    [-18, [4, 6, 15], [7, 12, 28], [12, 20, 40]],
-    [-12, [7, 12, 28], [13, 22, 48], [28, 40, 76]],
+    [-18, [1, 2, 6], [3, 5, 14], [6, 10, 22]],
+    [-12, [4, 7, 18], [8, 14, 34], [18, 27, 56]],
     [-6, [16, 26, 58], [44, 58, 104], [126, 92, 122]],
     [-1, [36, 60, 110], [150, 104, 128], [246, 166, 96]],
     [2, [58, 108, 172], [136, 176, 214], [246, 220, 184]],
@@ -542,15 +553,15 @@
       return mix(c, [g, g, g * 1.08], cl * 0.6);
     });
     const day = ramp(-6, 4, e), month = new Date(now()).getUTCMonth(), snow = month >= 10 || month <= 3;
-    const ground = snow ? mix([24, 30, 50], [228, 235, 245], day) : mix([8, 14, 16], [62, 98, 70], day);
+    const ground = snow ? mix([12, 15, 26], [228, 235, 245], day) : mix([4, 7, 8], [62, 98, 70], day);
     P = {
       sky, day, ground,
       night: ramp(-4, -12, e),
       ground2: mix(ground, sky[2], 0.25),
-      tree: mix([5, 8, 14], [24, 44, 42], day),
+      tree: mix([2, 3, 6], [24, 44, 42], day),
       sun: mix([255, 170, 96], [255, 246, 214], ramp(0, 14, e)),
     };
-    const cloud = mix([40, 47, 66], [240, 243, 247], day);
+    const cloud = mix([16, 19, 28], [240, 243, 247], day);
     cloudSprite = document.createElement('canvas');
     cloudSprite.width = cloudSprite.height = 128;
     const cc = cloudSprite.getContext('2d'), cg = cc.createRadialGradient(64, 64, 0, 64, 64, 64);
@@ -596,7 +607,7 @@
       ctx.globalAlpha = 1;
     }
 
-    // Today's sun path (x is time of day) and a hairline at the current time.
+    // Today's sun path (x is time of day).
     const sx = S.frac * W, sy = yOf(e);
     ctx.strokeStyle = `rgba(255,255,255,${0.2 + 0.2 * P.day})`;
     ctx.lineWidth = 1.2; ctx.lineCap = 'round'; ctx.setLineDash([0.1, 5]);
@@ -607,8 +618,6 @@
     }
     ctx.stroke();
     ctx.setLineDash([]);
-    ctx.fillStyle = 'rgba(255,255,255,0.1)';
-    ctx.fillRect(sx - 0.5, 0, 1, HZ);
 
     if (e > -10) {
       const dim = 1 - 0.55 * cl, glowR = 110;
@@ -694,20 +703,25 @@
     new IntersectionObserver(en => { seen = en[0].isIntersecting; if (seen) start(); }).observe(cv);
   }
 
-  // Live data. Each source is optional: if a request fails, the static text stays.
-  async function get(url, minutes, type) {
+  // Live data. Each source is optional. If a request fails, the last answer is used while it is no older than
+  // `keep` minutes. Without one the static text stays.
+  const DAY = 1440;
+  async function get(url, minutes, keep = 0, type = 'json') {
     const key = 'f0:' + url;
-    try {
-      const hit = JSON.parse(sessionStorage.getItem(key));
-      if (hit && Date.now() - hit.t < minutes * 60000) return hit.v;
-    } catch (_) {}
+    let hit = null;
+    try { hit = JSON.parse(localStorage.getItem(key)); } catch (_) {}
+    const age = hit ? Date.now() - hit.t : Infinity;
+    if (age < minutes * 60000) return hit.v;
     const ac = new AbortController(), timer = setTimeout(() => ac.abort(), 7000);
     try {
       const res = await fetch(url, { signal: ac.signal });
       if (!res.ok) throw new Error(res.status);
       const v = type === 'text' ? await res.text() : await res.json();
-      try { sessionStorage.setItem(key, JSON.stringify({ t: Date.now(), v })); } catch (_) {}
+      try { localStorage.setItem(key, JSON.stringify({ t: Date.now(), v })); } catch (_) {}
       return v;
+    } catch (err) {
+      if (age < keep * 60000) return hit.v;
+      throw err;
     } finally {
       clearTimeout(timer);
     }
@@ -745,11 +759,11 @@
       if (isFinite(kp)) { S.kp = knob('kp') ?? kp; tick(); }
     },
     async hewn() {
-      const rel = await get('https://api.github.com/repos/hewntools/hewn/releases/latest', 15);
+      const rel = await get('https://api.github.com/repos/hewntools/hewn/releases/latest', 15, 30 * DAY);
       live('hewn-live', rel.tag_name, 'released ' + ago(Date.parse(rel.published_at)));
     },
     async stardb() {
-      const rel = await get('https://api.github.com/repos/forsington/stardb/releases/latest', 15);
+      const rel = await get('https://api.github.com/repos/forsington/stardb/releases/latest', 15, 30 * DAY);
       live('stardb-live', rel.tag_name, 'released ' + ago(Date.parse(rel.published_at)));
     },
     // The three newest posts of both blogs. A feed that fails keeps the posts the page already shows for it.
@@ -779,7 +793,7 @@
         }
       };
       const feed = async (src, url, site, row, pick) => {
-        const xml = new DOMParser().parseFromString(await get(url, 30, 'text'), 'text/xml');
+        const xml = new DOMParser().parseFromString(await get(url, 30, 7 * DAY, 'text'), 'text/xml');
         const posts = [...xml.querySelectorAll(row)].map(el => ({ ...pick(el), src })).filter(p => p.t && isFinite(p.d) && p.u.startsWith(site));
         if (posts.length) { from[src] = posts; paint(); }
       };
@@ -795,7 +809,7 @@
       ]);
     },
     async github() {
-      const evs = await get('https://api.github.com/users/forsington/events/public?per_page=30', 15);
+      const evs = await get('https://api.github.com/users/forsington/events/public?per_page=30', 15, DAY);
       const ev = evs.reduce((a, b) => (a.created_at > b.created_at ? a : b));
       const repo = ((ev.repo && ev.repo.name) || '').split('/').pop(), p = ev.payload || {};
       const what = {
