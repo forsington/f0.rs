@@ -39,14 +39,16 @@
       "url": "https://hewn.tools",
       "line": "Your agents build software for you. Give them somewhere to run it.",
       "picture": "made/hewn.webp",
-      "own_block": true
+      "own_block": true,
+      "logo": "hewn.svg"
     },
     {
       "name": "StarDB",
       "url": "https://stardb.space",
       "line": "1.11 billion real stars in 3D",
       "picture": "made/stardb.webp",
-      "own_block": true
+      "own_block": true,
+      "logo": "stardb.svg"
     },
     {
       "name": "Old Ground",

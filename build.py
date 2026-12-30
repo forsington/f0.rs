@@ -36,9 +36,10 @@ for name, rows in {
 # Brimside shows the projects that have a picture, and every link not marked "brimside": false
 shared = {
     "links": [{k: x[k] for k in ("name", "handle", "url", "icon")} for x in data["links"] if x.get("brimside", True)],
-    "made": [{k: x[k] for k in ("name", "line", "url", "picture")} for x in data["made"] if "picture" in x],
+    "made": [{k: x[k] for k in ("name", "line", "url", "logo", "picture")} for x in data["made"] if "picture" in x],
 }
 for x in shared["made"]:
-    assert (here / x["picture"]).exists(), x["picture"]
+    for file in (x["picture"], x["logo"]):
+        assert (here / file).exists(), file
 (here / "list.js").write_text("window.f0list = " + json.dumps(shared, ensure_ascii=False) + ";\n")
 print(len(data["links"]), "links,", len(data["made"]), "projects,", len(shared["made"]), "on Brimside")
